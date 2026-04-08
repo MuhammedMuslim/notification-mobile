@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "154314516124",
+    "project_id": "ankabut-8a8e6",
+    "storage_bucket": "ankabut-8a8e6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:154314516124:android:d6ae43e9a6b8a91e28af59",
+        "android_client_info": {
+          "package_name": "com.ankabut"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC5hrlWgQ9tD8i2zD777K3QzOmb03OpgsI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
