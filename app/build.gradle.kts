@@ -50,7 +50,9 @@ dependencies {
     
     // Firebase
     implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.messaging.ktx)
+    implementation(libs.firebase.messaging)
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.inappmessaging.display)
     
     // OkHttp (for API calls)
     implementation(libs.okhttp)

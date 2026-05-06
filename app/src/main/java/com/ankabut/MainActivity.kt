@@ -35,11 +35,13 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import com.ankabut.ui.theme.AnkabutTheme
+import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.messaging.FirebaseMessaging
 import java.text.SimpleDateFormat
 import java.util.*
 
 class MainActivity : ComponentActivity() {
+    private lateinit var firebaseAnalytics: FirebaseAnalytics
 
     // Request permission launcher for Android 13+
     private val requestPermissionLauncher = registerForActivityResult(
@@ -50,8 +52,11 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        firebaseAnalytics = FirebaseAnalytics.getInstance(this)
         
         askNotificationPermission()
+        // Emit one startup analytics event that can be used as an IAM trigger.
+        firebaseAnalytics.logEvent("iam_app_open", null)
 
         setContent {
             AnkabutTheme {
@@ -174,6 +179,17 @@ fun FcmDashboardContent(viewModel: MainViewModel) {
     var isCopied by remember { mutableStateOf(false) }
 
     Column(modifier = Modifier.fillMaxSize()) {
+        val context = LocalContext.current
+        val analytics = remember { FirebaseAnalytics.getInstance(context) }
+
+        Button(
+            onClick = { analytics.logEvent("iam_test_event", null) },
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981)),
+            modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
+        ) {
+            Text("Send IAM Test Event")
+        }
+
         // Token Card
         Card(
             colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B)),
